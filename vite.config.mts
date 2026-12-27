@@ -1,10 +1,22 @@
 
   import { defineConfig } from 'vite';
   import react from '@vitejs/plugin-react-swc';
+  import tailwindcss from '@tailwindcss/vite';
+  import fs from 'fs';
   import path from 'path';
 
+  // GitHub Pages answers unknown paths with 404.html. Serving the app there
+  // lets links such as /blog and /investing open directly.
+  const pagesFallback = () => ({
+    name: 'pages-fallback',
+    closeBundle() {
+      const index = path.resolve(__dirname, 'build/index.html');
+      if (fs.existsSync(index)) fs.copyFileSync(index, path.resolve(__dirname, 'build/404.html'));
+    },
+  });
+
   export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), tailwindcss(), pagesFallback()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {

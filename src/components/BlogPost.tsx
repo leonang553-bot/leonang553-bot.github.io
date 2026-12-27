@@ -3,6 +3,9 @@ import { ArrowLeft } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { blogPosts } from '../data/blogPosts';
 
+// A short line without closing punctuation is a section heading.
+const isHeading = (paragraph: string) => paragraph.length < 80 && !/[.!?]$/.test(paragraph);
+
 export default function BlogPost() {
   const { id } = useParams<{ id: string }>();
   const { theme } = useTheme();
@@ -49,12 +52,16 @@ export default function BlogPost() {
           }`}>{post.date}</p>
           
           <div className="prose prose-invert max-w-none">
-            {post.content.split('\n\n').map((paragraph, index) => (
-              <p key={index} className={`mb-6 leading-relaxed ${
-                theme === 'dark' ? 'text-[#E4E6EB]' : 'text-gray-700'
-              }`}>
-                {paragraph}
-              </p>
+            {post.content.split(/\n{2,}/).map((paragraph, index) => (
+              isHeading(paragraph) ? (
+                <h2 key={index} className="mt-10 mb-4 text-2xl font-bold">{paragraph}</h2>
+              ) : (
+                <p key={index} className={`mb-6 leading-relaxed ${
+                  theme === 'dark' ? 'text-[#E4E6EB]' : 'text-gray-700'
+                }`}>
+                  {paragraph}
+                </p>
+              )
             ))}
           </div>
         </article>

@@ -9,7 +9,7 @@ export default function Blog() {
   return (
     <main className="pt-24 pb-16 px-6">
       <div className="max-w-4xl mx-auto">
-        <h1 className="mb-12">Blog</h1>
+        <h1 className="mb-8 text-4xl font-bold">Blog</h1>
         
         {blogPosts.length > 0 ? (
           <div className="space-y-8">

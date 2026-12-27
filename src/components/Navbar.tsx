@@ -13,14 +13,15 @@ export default function Navbar() {
 
   const navLinks = [
     { path: '/', label: 'Home' },
+    { path: '/investing', label: 'Investing' },
     { path: '/blog', label: 'Blog' },
   ];
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b transition-colors duration-300 ${
       theme === 'dark'
-        ? 'bg-black/80 border-[#3A3F4B]'
-        : 'bg-white/80 border-gray-200'
+        ? 'bg-black/95 border-[#3A3F4B]'
+        : 'bg-white/95 border-gray-200'
     }`}>
       <div className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
