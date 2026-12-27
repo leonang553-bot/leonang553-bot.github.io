@@ -1,12 +1,37 @@
-import { funds, fundInTwoCurrencies, recovery, waitingForASignal } from '../data/investingNotes';
+import { holdings, mixInTwoCurrencies, together, waitingForASignal } from '../data/funds2026';
 import LineChart from './LineChart';
-import TradeCalculator from './TradeCalculator';
 
 const text = 'leading-relaxed text-gray-700 dark:text-[#E4E6EB]';
 const caption = 'mt-3 text-sm leading-relaxed text-gray-500 dark:text-[#9CA3AF]';
 const cell = 'border-b border-gray-200 py-3 dark:border-[#3A3F4B]';
+const number = `${cell} pl-3 text-right tabular-nums`;
 
-function Note({ title, children }: { title: string; children: React.ReactNode }) {
+const sources = [
+  { name: 'Avanza', url: 'https://www.avanza.se' },
+  {
+    name: 'Federal Reserve decision',
+    url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm',
+  },
+  {
+    name: 'Federal Reserve projections',
+    url: 'https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm',
+  },
+  {
+    name: 'US Bureau of Labor Statistics',
+    url: 'https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm',
+  },
+  {
+    name: 'FactSet',
+    url: 'https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf',
+  },
+  { name: 'EFN', url: 'https://efn.se/kronan-forsvagas-aven-2027-tror-inte-pa-nagon-lattnad' },
+  {
+    name: 'ING',
+    url: 'https://think.ing.com/articles/sek-outlook-2026-slower-more-predictable-appreciation/',
+  },
+];
+
+function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-16">
       <h2 className="mb-4 text-2xl font-bold">{title}</h2>
@@ -22,63 +47,65 @@ export default function Investing() {
   return (
     <main className="pt-28 pb-20 px-6">
       <div className="max-w-3xl mx-auto">
-        <h1 className="mb-4 text-4xl font-bold">Investing notes</h1>
+        <h1 className="mb-4 text-4xl font-bold">My funds in 2026</h1>
         <p className={text}>
-          In December 2026 I worked through an online investing course and tried its rules on real
-          prices. These are a few excerpts from my notes. They are for study and are not investment
-          advice.
+          I own three global funds. Held in the same proportions all year, they were up 21% in kronor
+          by 22 December. In dollars they were up 6%, so most of the gain came from the currency.
         </p>
+        <p className={caption}>This is a personal record and not investment advice.</p>
 
-        <Note title="Four funds, almost the same basket">
-          <p>
-            I compared four funds sold in Sweden. Three of them are global, but American shares make
-            up more than 70% of each, and the two Nordea global funds move together almost perfectly.
-            The correlation of their weekly returns is 0.996, so owning both adds a second fee and
-            very little diversification.
-          </p>
+        <Part title="What I own">
           <div>
             <table className="w-full text-left text-gray-900 dark:text-[#E4E6EB]">
-              <thead className="text-sm text-gray-500 dark:text-[#9CA3AF]">
+              <thead className="align-bottom text-sm text-gray-500 dark:text-[#9CA3AF]">
                 <tr>
                   <th className={`${cell} font-normal`}>Fund</th>
-                  <th className={`${cell} pl-3 text-right font-normal`}>Yearly fee</th>
-                  <th className={`${cell} pl-3 text-right font-normal`}>US shares</th>
-                  <th className={`${cell} pl-3 text-right font-normal`}>Five years</th>
+                  <th className={`${number} font-normal`}>Share</th>
+                  <th className={`${number} font-normal`}>Yearly fee</th>
+                  <th className={`${number} font-normal`}>2026</th>
+                  <th className={`${number} font-normal`}>Five years</th>
                 </tr>
               </thead>
               <tbody>
-                {funds.map(fund => (
+                {holdings.map(fund => (
                   <tr key={fund.name}>
                     <td className={cell}>{fund.name}</td>
-                    <td className={`${cell} pl-3 text-right tabular-nums`}>{fund.fee}</td>
-                    <td className={`${cell} pl-3 text-right tabular-nums`}>{fund.us}</td>
-                    <td className={`${cell} pl-3 text-right tabular-nums`}>{fund.fiveYears}</td>
+                    <td className={number}>{fund.share}</td>
+                    <td className={number}>{fund.fee}</td>
+                    <td className={number}>{fund.thisYear}</td>
+                    <td className={number}>{fund.fiveYears}</td>
                   </tr>
                 ))}
+                <tr className="font-bold">
+                  <td className="py-3">Together</td>
+                  <td className="py-3 pl-3 text-right tabular-nums">{together.share}</td>
+                  <td className="py-3 pl-3 text-right tabular-nums">{together.fee}</td>
+                  <td className="py-3 pl-3 text-right tabular-nums">{together.thisYear}</td>
+                  <td className="py-3 pl-3 text-right tabular-nums">{together.fiveYears}</td>
+                </tr>
               </tbody>
             </table>
-            <p className={caption}>
-              Returns in kronor after fees, to 17 December 2026. Source: Avanza.
-            </p>
+            <p className={caption}>In kronor after fees, to 22 December 2026. Source: Avanza.</p>
           </div>
           <p>
-            The most expensive fund did slightly better over these five years. Nobody could know that
-            beforehand, while the fee is certain. At 7% growth a year, 100,000 kronor becomes about
-            720,000 after 30 years with a fee of 0.2%, and about 500,000 with a fee of 1.5%.
+            The three move almost as one. The weekly returns of the two Nordea funds have a correlation
+            of 0.996, and about 72% of each fund is American shares. Technology makes up 31% of the
+            total. Apple, Nvidia and Microsoft alone are 15%.
           </p>
-        </Note>
-
-        <Note title="The same fund in kronor and in dollars">
           <p>
-            By 22 December 2026 one global share fund was up 21% for the year in kronor. In dollars it
-            was up 6%. The difference is the exchange rate, because the dollar had risen about 14%
-            against the krona.
+            Nordea Global Enhanced uses a model to adjust the weights and costs more than three times as
+            much as Index Select, so it is 30% of my money and 61% of my fees. Over five years it earned
+            about four percentage points more. This year it earned nothing extra, and I have no way of
+            knowing which it will be in 2027.
           </p>
+        </Part>
+
+        <Part title="Where the return came from">
           <div>
             <LineChart
-              label="A global share fund in 2026. In kronor it gained 21%, in dollars 6%. The two lines separate from June."
+              label="My three funds in 2026. In kronor they gained 21%, in dollars 6%. The two lines separate from June."
               names={['In kronor', 'In dollars']}
-              rows={fundInTwoCurrencies}
+              rows={mixInTwoCurrencies}
               yTicks={[-10, 0, 10, 20, 30]}
               xTicks={[
                 { date: '2026-01-15', label: 'Jan' },
@@ -90,61 +117,27 @@ export default function Investing() {
               formatExact={percent(1)}
             />
             <p className={caption}>
-              Change since the end of 2025. Vanguard FTSE All-World ETF. Source: Avanza.
+              My mix of 60, 30 and 10%, held from the end of 2025. Source: Avanza.
             </p>
           </div>
           <p>
-            If that move reverses, part of the gain goes with it, even if no share price falls. A
-            return in kronor is really two returns, one from the shares and one from the currency.
+            The dollar went from 9.21 to 10.51 kronor this year, a rise of 14%. Most of what the funds
+            own is American, so when the dollar gets dearer my account grows even if share prices stand
+            still. In the autumn that hid a fall. Between August and mid-December the funds lost 11% in
+            dollars, while in kronor the deepest fall of the year was 6%.
           </p>
-        </Note>
+          <p>
+            The same thing can happen in reverse. With the dollar back at 9.21, I would lose about 9% in
+            kronor without a single share falling.
+          </p>
+        </Part>
 
-        <Note title="What moved the yuan against the krona">
+        <Part title="Why I stopped waiting">
           <p>
-            At the start of 2026 one yuan bought 1.32 kronor. On 18 December it bought 1.57, a rise of
-            19%. The rate can be split into two dollar rates, which shows where the move came from.
-            Most of it was the krona's fall against the dollar.
-          </p>
-          <div>
-            <table className="w-full max-w-md text-left text-gray-900 dark:text-[#E4E6EB]">
-              <tbody>
-                <tr>
-                  <td className="py-2">Dollar against krona</td>
-                  <td className="py-2 text-right tabular-nums">+14.5%</td>
-                </tr>
-                <tr>
-                  <td className="py-2">Yuan against dollar</td>
-                  <td className="py-2 text-right tabular-nums">+4.3%</td>
-                </tr>
-                <tr className="border-t border-gray-400 font-bold dark:border-[#6B7280]">
-                  <td className="py-2">Yuan against krona</td>
-                  <td className="py-2 text-right tabular-nums">+19.3%</td>
-                </tr>
-              </tbody>
-            </table>
-            <p className={caption}>
-              The two moves multiply: 1.145 × 1.043 = 1.193. From 31 December 2025 to 18 December
-              2026. Source: Avanza.
-            </p>
-          </div>
-          <p>
-            For money that will be spent in Sweden, this is the rate that matters. For money going into
-            a global share fund, the krona cancels out, because a weak krona makes the fund dearer by
-            the same amount. What counts then is the yuan against the currencies inside the fund, which
-            are mostly dollars.
-          </p>
-          <p>
-            Spreading an exchange over several months does not get a better rate on average. Over the
-            past five years, six equal monthly parts beat a single exchange 52% of the time, and the
-            median difference was 0.1%.
-          </p>
-        </Note>
-
-        <Note title="What waiting for a clear signal would have cost">
-          <p>
-            It feels safer to buy when the short, medium and long trends all point up. My notes test
-            that on ten years of S&amp;P 500 prices, using 20, 60 and 120-day averages. The three
-            disagreed about a third of the time.
+            In December I thought it was a bad time to buy. The market was divided, with technology
+            falling while high-dividend shares were still rising. So I tested the idea on ten years of
+            S&amp;P 500 prices and compared staying invested with holding shares only while the 20, 60
+            and 120-day averages were all rising.
           </p>
           <div>
             <LineChart
@@ -167,66 +160,49 @@ export default function Investing() {
             </p>
           </div>
           <p>
-            Staying invested made 12.6% a year, and waiting made 4.2%. Waiting did reduce the deepest
-            fall from 34% to 15%. It also missed all ten of the best days, which came while the
-            averages still disagreed or pointed down.
+            Staying invested made 12.6% a year and waiting made 4.2%. Waiting did cut the deepest fall
+            from 34% to 15%, but it missed all ten of the best days. It's one market over ten mostly
+            good years, so I wouldn't read too much into it. Still, from January I'll buy on the same
+            day every month and stop trying to pick the moment.
           </p>
-          <p>
-            Checking the averages once a week gave between 1.9% and 5.6% a year, depending on the
-            weekday. This is one market and one simple rule, so it says little about other ways of
-            choosing a moment.
-          </p>
-        </Note>
+        </Part>
 
-        <Note title="Four numbers before a trade">
+        <Part title="What I expect from 2027">
           <p>
-            For a short-term trade, the course asks for four numbers in writing before buying: the
-            price to get in, the price that proves the idea wrong, the target, and the most you can
-            afford to lose. They show whether the trade is worth it and how many shares to buy.
+            I'm not counting on the dollar. At 10.50 kronor it is dearer than in 93% of the weeks since
+            1996. Danske Bank and DNB Carnegie expect it to cost between 10.75 and 11 at the end of
+            2027, but these forecasts can be far off. In February ING expected 8.44 for the end of this
+            year. Without help from the currency, I expect a more ordinary year in kronor.
           </p>
-          <TradeCalculator />
           <p>
-            The course skips anything below three to one. In December I put an idea for a memory-chip
-            share through this: buy at 795 dollars, aim for 880, sell after a 10% fall. That risks
-            about 80 dollars to make 85, so I left it alone. The selling price is no guarantee either,
-            because a share can open far below it after bad news overnight.
+            The risk I watch most is interest rates. The Federal Reserve raised its rate in December to
+            between 4 and 4.25%, with inflation at 3.7%, and it projects two more rises in 2027. Higher
+            rates tend to hit technology first, and that is 31% of what I own.
           </p>
-        </Note>
-
-        <Note title="Losses are harder to repair than they look">
           <p>
-            After a loss of 10%, a gain of 11% gets you back to where you started. After a loss of 50%
-            it takes 100%.
+            The S&amp;P 500 costs 16.9 times the profits expected over the next twelve months, below its
+            five-year average of 19.7. That counts on profits growing by about 16% in 2027. If they fall
+            short, shares are dearer than they look.
           </p>
-          <table className="w-full text-left text-gray-900 dark:text-[#E4E6EB]">
-            <thead className="text-sm text-gray-500 dark:text-[#9CA3AF]">
-              <tr>
-                <th className="pb-2 pr-4 font-normal">Loss</th>
-                <th className="w-full pb-2 font-normal">Gain needed to get back</th>
-              </tr>
-            </thead>
-            <tbody>
-              {recovery.map(([loss, gain]) => (
-                <tr key={loss}>
-                  <td className="py-1.5 pr-4 text-right tabular-nums">{loss}%</td>
-                  <td className="py-1.5">
-                    <div className="flex items-center gap-2 pr-14">
-                      <div
-                        className="h-5 rounded-r bg-[#2563EB] dark:bg-[#60A5FA]"
-                        style={{ width: `${gain / 4}%` }}
-                      />
-                      <span className="tabular-nums">{gain}%</span>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p>
-            That is why I stay away from borrowing to buy shares. With ten times leverage, a fall of
-            10% leaves nothing, and a recovery the next day comes too late.
+          <p>I'll look at the split once a year. A fall on its own is no reason for me to sell.</p>
+          <p className="text-sm text-gray-500 dark:text-[#9CA3AF]">
+            Sources:{' '}
+            {sources.map(({ name, url }, i) => (
+              <span key={url}>
+                {i > 0 && ', '}
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:text-[#60A5FA] transition-colors"
+                >
+                  {name}
+                </a>
+              </span>
+            ))}
+            .
           </p>
-        </Note>
+        </Part>
       </div>
     </main>
   );

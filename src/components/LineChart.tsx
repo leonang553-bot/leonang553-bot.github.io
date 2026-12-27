@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Row } from '../data/investingNotes';
+import type { Row } from '../data/funds2026';
 
 interface LineChartProps {
   /** Describes the chart for screen readers. */

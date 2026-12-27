@@ -177,17 +177,17 @@ export default function Home() {
         </section>
 
         <section className="mb-14">
-          <h2 className={heading}>Investing notes</h2>
+          <h2 className={heading}>My funds in 2026</h2>
           <p className={`max-w-2xl mb-4 leading-relaxed ${text}`}>
-            In December 2026 I worked through an online investing course and tried its rules on real
-            prices. Some of my notes are here, including a comparison of four funds and a ten-year
-            test of waiting for a clear signal.
+            I own three global funds. This year they gained 21% in kronor and 6% in dollars. The review
+            explains the difference, why I stopped waiting for a good moment to buy, and what I expect
+            from 2027.
           </p>
           <Link
             to="/investing"
             className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-[#60A5FA] transition-colors"
           >
-            Read the notes
+            Read the review
             <ArrowRight size={18} />
           </Link>
         </section>
