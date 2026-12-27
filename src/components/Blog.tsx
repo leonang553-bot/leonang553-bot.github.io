@@ -24,7 +24,7 @@ export default function Blog() {
                     ? 'border-[#3A3F4B] hover:border-[#60A5FA]'
                     : 'border-gray-300 hover:border-[#60A5FA]'
                 }`}>
-                  <h2 className="mb-3 text-3xl font-bold group-hover:text-[#60A5FA] transition-colors">
+                  <h2 className="mb-3 text-2xl sm:text-3xl font-bold group-hover:text-[#60A5FA] transition-colors">
                     {post.title}
                   </h2>
                   <p className={`text-sm mb-3 ${

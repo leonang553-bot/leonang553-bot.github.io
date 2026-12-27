@@ -2,9 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { blogPosts } from '../data/blogPosts';
-
-// A short line without closing punctuation is a section heading.
-const isHeading = (paragraph: string) => paragraph.length < 80 && !/[.!?]$/.test(paragraph);
+import PostBody from './PostBody';
 
 export default function BlogPost() {
   const { id } = useParams<{ id: string }>();
@@ -43,27 +41,18 @@ export default function BlogPost() {
           Back to Blog
         </Link>
         
-        <article className={`rounded-xl p-8 border ${
+        <article className={`rounded-xl p-5 sm:p-8 border ${
           theme === 'dark' ? 'border-[#3A3F4B]' : 'border-gray-300'
         }`}>
-          <h1 className="mb-4 text-4xl font-bold">{post.title}</h1>
+          <h1 className="mb-4 text-3xl sm:text-4xl font-bold">{post.title}</h1>
           <p className={`text-sm mb-8 ${
             theme === 'dark' ? 'text-[#9CA3AF]' : 'text-gray-500'
-          }`}>{post.date}</p>
-          
-          <div className="prose prose-invert max-w-none">
-            {post.content.split(/\n{2,}/).map((paragraph, index) => (
-              isHeading(paragraph) ? (
-                <h2 key={index} className="mt-10 mb-4 text-2xl font-bold">{paragraph}</h2>
-              ) : (
-                <p key={index} className={`mb-6 leading-relaxed ${
-                  theme === 'dark' ? 'text-[#E4E6EB]' : 'text-gray-700'
-                }`}>
-                  {paragraph}
-                </p>
-              )
-            ))}
-          </div>
+          }`}>
+            {post.date}
+            {post.about && <span className="block mt-1">{post.about}</span>}
+          </p>
+
+          <PostBody content={post.content} />
         </article>
       </div>
     </main>
